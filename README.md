@@ -17,7 +17,7 @@ REST API for the products and orders of a small online store, built with **Java 
 
 ## Tech
 
-Java 21 · Spring Boot 3.3 · Spring Web · Spring Data JPA · Hibernate · H2 · Bean Validation · JUnit 5 · Maven
+Java 21 · Spring Boot 3.3 · Spring Web · Spring Data JPA · Hibernate · PostgreSQL · H2 · Bean Validation · JUnit 5 · Maven
 
 ## Run it
 
@@ -30,6 +30,18 @@ The API starts on `http://localhost:8080` with six sample products.
 ```bash
 mvn test
 ```
+
+### Run with PostgreSQL
+
+H2 (in memory) is the default. The `postgres` profile switches to PostgreSQL:
+
+```bash
+docker run -d -p 5432:5432 -e POSTGRES_DB=store -e POSTGRES_USER=store -e POSTGRES_PASSWORD=store postgres:16
+SPRING_PROFILES_ACTIVE=postgres mvn spring-boot:run
+SPRING_PROFILES_ACTIVE=postgres mvn test   # same tests, against PostgreSQL
+```
+
+Connection settings come from `DB_URL`, `DB_USER` and `DB_PASSWORD`. The schema is updated on start and data is kept between restarts. Tests recreate the schema, so point them at a throwaway database.
 
 ## Endpoints
 
